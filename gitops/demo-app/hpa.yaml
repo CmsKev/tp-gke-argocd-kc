@@ -1,0 +1,32 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: podinfo
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: podinfo
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Pods
+      pods:
+        metric:
+          name: prometheus.googleapis.com|http_requests_total|counter
+        target:
+          type: AverageValue
+          averageValue: "10"        # objectif : 10 req/s en moyenne par pod
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - type: Percent
+          value: 100                # au plus doubler le nombre de pods...
+          periodSeconds: 30         # ...toutes les 30 secondes
+    scaleDown:
+      stabilizationWindowSeconds: 120   # 2 min de calme avant de reduire
+      policies:
+        - type: Pods
+          value: 2
+          periodSeconds: 30
