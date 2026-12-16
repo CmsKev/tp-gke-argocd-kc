@@ -1,0 +1,11 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+terraform.tfvars
+
+# Donnees personnelles des etudiants
+00-enseignant/students.csv
+students.csv
+GUIDE-ENSEIGNANT.md
